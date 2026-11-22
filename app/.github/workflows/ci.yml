@@ -1,3 +1,9 @@
+# INTERVIEWER-ANNOTATION-START
+# [DSO-06 · T2 · quality] Test failures never stop the pipeline; there is no typecheck, lint or build step.
+#     Look near: npm test || true
+# [DSO-09 · T3 · delivery] Every push to any branch builds a ':latest' image, runs terraform apply with no plan review, and force-deploys production with long-lived keys.
+#     Look near: terraform apply -auto-approve
+# INTERVIEWER-ANNOTATION-END
 name: Build and deploy
 
 on:

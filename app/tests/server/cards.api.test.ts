@@ -1,3 +1,7 @@
+// INTERVIEWER-ANNOTATION-START
+// [SA-09 · T3 · quality] Only one route has a non-member test; there are no authorisation tests for edit/move/delete/search/sockets, no client test for rollback or reconnect, and no end-to-end test of two users editing.
+//     Look near: it('does not let a non-member add a card'
+// INTERVIEWER-ANNOTATION-END
 import { beforeEach, describe, expect, it } from 'vitest'
 import { freshDb, loggedInAgent, silenceLogs } from './helpers'
 

@@ -1,3 +1,7 @@
+// INTERVIEWER-ANNOTATION-START
+// [SA-08 · T2 · quality] The service test replaces the socket server with a mock and asserts on the call, so it passes whether or not any client would actually receive the event.
+//     Look near: toHaveBeenCalledWith('card:created'
+// INTERVIEWER-ANNOTATION-END
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 
 const emit = vi.hoisted(() => vi.fn())

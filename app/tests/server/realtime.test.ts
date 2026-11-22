@@ -1,3 +1,7 @@
+// INTERVIEWER-ANNOTATION-START
+// [SA-07 · T2 · quality] The realtime test waits with fixed sleeps: slow, and flaky on a busy machine.
+//     Look near: await sleep(300)
+// INTERVIEWER-ANNOTATION-END
 import { io as connect, type Socket } from 'socket.io-client'
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest'
 import { freshDb, loggedInAgent, silenceLogs, sleep, startServer, stopServer } from './helpers'

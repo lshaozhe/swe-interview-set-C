@@ -1,3 +1,7 @@
+// INTERVIEWER-ANNOTATION-START
+// [BE-06 · T2 · security] The session id is not regenerated on login, so a session id an attacker planted before login becomes authenticated afterwards (session fixation).
+//     Look near: req.session.userId = user.id
+// INTERVIEWER-ANNOTATION-END
 import bcrypt from 'bcryptjs'
 import { eq } from 'drizzle-orm'
 import { Router } from 'express'

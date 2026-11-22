@@ -1,3 +1,7 @@
+// INTERVIEWER-ANNOTATION-START
+// [FE-03 · T1 · correctness] Search term is not URL-encoded, fires on every keystroke, and the page has no loading, empty or error state.
+//     Look near: `/search?q=${q}`
+// INTERVIEWER-ANNOTATION-END
 import { useQuery } from '@tanstack/react-query'
 import { useState } from 'react'
 import { Link } from 'react-router-dom'

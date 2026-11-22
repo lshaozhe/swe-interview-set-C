@@ -1,3 +1,9 @@
+// INTERVIEWER-ANNOTATION-START
+// [BE-05 · T2 · performance] Activity feed returns every row ever written for the board in one response; search and board loads are also unbounded.
+//     Look near: .orderBy(desc(activity.createdAt))
+// [SA-04 · T2 · security] Authorisation is a hand-written check repeated per route (with different status codes), and board roles (owner/member) are stored but never used.
+//     Look near: if (!(await isMember(boardId, req.session.userId!))) throw new HttpError(403
+// INTERVIEWER-ANNOTATION-END
 import { desc, eq } from 'drizzle-orm'
 import { Router } from 'express'
 import { z } from 'zod'

@@ -1,3 +1,9 @@
+// INTERVIEWER-ANNOTATION-START
+// [BE-01 · T1 · security] Update, move and delete card routes check that the user is logged in but never that they belong to the card's board (the routes that create a card or read a board do check).
+//     Look near: cardsRouter.patch('/:id'
+// [BE-08 · T2 · data-integrity] Card routes use raw request bodies with no validation (the board and auth routes use zod): a card can be moved into a column that belongs to another board, or given any field.
+//     Look near: const { columnId, position } = req.body
+// INTERVIEWER-ANNOTATION-END
 import { Router } from 'express'
 import { requireAuth } from '../middleware/auth'
 import { deleteCard, moveCard, updateCard } from '../services/cardService'

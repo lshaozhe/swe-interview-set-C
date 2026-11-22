@@ -1,3 +1,11 @@
+// INTERVIEWER-ANNOTATION-START
+// [DSO-01 · T1 · security] A debug line logs every request's cookie, so live session ids end up in the logs.
+//     Look near: console.log(req.method, req.url, req.headers.cookie)
+// [DSO-04 · T2 · security] CORS reflects any Origin and allows credentials, there is no CSRF token, and the cookie is SameSite=None: any website can make authenticated requests as a logged-in user.
+//     Look near: cors({ origin: true, credentials: true })
+// [DSO-05 · T2 · security] No rate limiting (login, card creation, socket events), no security headers, no request-size policy beyond the default.
+//     Look near: app.use(express.json())
+// INTERVIEWER-ANNOTATION-END
 import cors from 'cors'
 import express from 'express'
 import { createServer } from 'node:http'

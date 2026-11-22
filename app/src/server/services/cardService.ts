@@ -1,3 +1,19 @@
+// INTERVIEWER-ANNOTATION-START
+// [BE-04 · T1 · security] Card creation is broadcast to every connected client instead of the board's room; the other events use rooms.
+//     Look near: getIo().emit('card:created', card)
+// [BE-07 · T2 · correctness] Moving a card issues one UPDATE per card below it in a loop, not in a transaction: slow, can half-apply, and leaves gaps in the source column.
+//     Look near: for (const s of siblings)
+// [BE-09 · T3 · data-integrity] No concurrency control on updates: last write wins, so a stale save silently reverts a colleague's edit.
+//     Look near: .set({ title: patch.title, body: patch.body, assigneeId: patch.assigneeId, updatedAt: new Date() })
+// [DA-03 · T2 · data-integrity] Cards are hard-deleted, foreign keys have no ON DELETE behaviour, and the activity log stores whole-row snapshots as text: deleting a column or board fails or orphans data, and history is hard to query.
+//     Look near: db.delete(cards)
+// [DA-08 · T3 · data-integrity] Nothing prevents two cards sharing a position in a column: concurrent moves read the same siblings and both claim the slot, and there is no unique constraint.
+//     Look near: const [moved] = await db.update(cards).set({ columnId: toColumnId, position: toPosition })
+// [SA-02 · T2 · maintainability] Domain services import the websocket singleton and emit directly, mixing business logic with the transport and making the service impossible to run without a live server.
+//     Look near: import { getIo } from '../realtime'
+// [SA-05 · T3 · reliability] Events are fire-and-forget with no ordering or sequence number, and they are emitted after the write with no guarantee of delivery, so clients cannot detect a missed or reordered event.
+//     Look near: getIo().to(`board:${card.boardId}`).emit('card:updated', card)
+// INTERVIEWER-ANNOTATION-END
 import { and, eq, sql } from 'drizzle-orm'
 import { db } from '../db/client'
 import { activity, boardMembers, cards } from '../db/schema'

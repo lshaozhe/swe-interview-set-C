@@ -1,3 +1,7 @@
+// INTERVIEWER-ANNOTATION-START
+// [FE-11 · T2 · correctness] The editor sends the whole card, including fields the user never touched, built from a stale copy.
+//     Look near: body: JSON.stringify({ ...card, title, body })
+// INTERVIEWER-ANNOTATION-END
 import { useState } from 'react'
 import type { Card } from '../../shared/schemas'
 import { api } from '../api'

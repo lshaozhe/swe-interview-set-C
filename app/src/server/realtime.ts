@@ -1,3 +1,9 @@
+// INTERVIEWER-ANNOTATION-START
+// [BE-03 · T1 · security] Socket connections are never authenticated and 'join' does no membership check: anyone can subscribe to any board's events.
+//     Look near: socket.join(`board:${boardId}`)
+// [SA-06 · T3 · reliability] Presence is in process memory (so are sessions and socket rooms): with more than one instance, users see different presence and events only reach clients on the same instance. Presence is also never cleaned up on disconnect.
+//     Look near: export const presence = new Map<number, Set<string>>()
+// INTERVIEWER-ANNOTATION-END
 import type { Server as HttpServer } from 'node:http'
 import { Server } from 'socket.io'
 
